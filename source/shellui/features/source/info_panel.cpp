@@ -173,10 +173,10 @@ std::optional<std::string> device_value(size_t kind,
                                         const std::string &native) {
   switch (kind) {
   case kTrcCheck:
-    return "Disable";
+    return "禁用";
 
   case kNpDebug:
-    return "Off";
+    return "关闭";
 
   case kAddress:
     return present(status_address);
@@ -541,8 +541,8 @@ std::string release_check_mode_text() {
   MonoObject *result = method ? invoke_managed(method, nullptr, nullptr, &ok)
                               : nullptr;
 
-  return ok && result && *(int *)mono_object_unbox(result) > 0 ? "Assist"
-                                                               : "Release";
+  return ok && result && *(int *)mono_object_unbox(result) > 0 ? "辅助"
+                                                               : "正式版";
 }
 
 std::string trc_check_text() {
@@ -553,7 +553,7 @@ std::string trc_check_text() {
   if (!get_int || get_int(kTrcCheckKey, &value) != 0)
     value = 0;
 
-  return value ? "Enable" : "Disable";
+  return value ? "启用" : "禁用";
 }
 
 std::string operation_mode_text() {
@@ -566,7 +566,7 @@ std::string operation_mode_text() {
   int mode = -1;
 
   if (app < 0 || !get_mode || get_mode(app, &mode) < 0)
-    return ultra_boost ? "None" : "Native";
+    return ultra_boost ? "无" : "Native";
 
   if (!ultra_boost)
     return mode == 1 ? "Base" : mode == 2 ? "Neo" : "Native";
@@ -576,14 +576,14 @@ std::string operation_mode_text() {
     MonoObject *result = invoke_managed(ultra_boost, nullptr, nullptr, &ok);
 
     return ok && result && *(int *)mono_object_unbox(result) == 1
-               ? "PS5 Boost"
-               : "PS5 Base";
+               ? "PS5 增强模式"
+               : "PS5 基础模式";
   }
 
-  return mode == 1   ? "PS4 Base"
-         : mode == 2 ? "PS4 Neo"
+  return mode == 1   ? "PS4 基础模式"
+         : mode == 2 ? "PS4 Pro 模式"
          : mode == 3 ? "Trinity"
-                     : "None";
+                     : "无";
 }
 
 std::string host_name_text() {
@@ -640,15 +640,15 @@ std::optional<std::string> m2_space_text() {
 }
 
 std::optional<std::string> m2_text() {
-  static const char *const states[] = {"Not connected",
-                                       "Available",
-                                       "Not formatted",
-                                       "Encryption key mismatch",
-                                       "File system corrupted",
-                                       "Not supported",
-                                       "Device broken",
-                                       "System software too old",
-                                       "Internal error"};
+  static const char *const states[] = {"未连接",
+                                       "可用",
+                                       "未格式化",
+                                       "加密密钥不匹配",
+                                       "文件系统损坏",
+                                       "不支持",
+                                       "设备损坏",
+                                       "系统版本过旧",
+                                       "内部错误"};
   static MonoMethod *method =
       wrapper_method("Sce.Vsh.AutoMounterWrapper.dll", "AutoMounterWrapper",
                      "sceAutoMounterM2GetAvailabilityInternal", 1);
@@ -664,7 +664,7 @@ std::optional<std::string> m2_text() {
 
   if (availability < 0 ||
       availability >= (int)(sizeof(states) / sizeof(states[0])))
-    return "unknown";
+    return "未知";
 
   if (availability == 1)
     if (std::optional<std::string> space = m2_space_text())

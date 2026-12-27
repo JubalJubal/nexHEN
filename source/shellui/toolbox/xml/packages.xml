@@ -16,7 +16,7 @@ along with this program; see the file COPYING. If not, see
 <http://www.gnu.org/licenses/>.
 -->
 <toolbox>
-  <setting_list id="id_pkg_installer" title="Package Installer" detail="From /data/{NAME}/pkgs, /data/pkgs or pkgs on a drive" icon="package">
-    <setting_list id="id_pkg_queue" title="Installation Queue" detail="Waiting, installing and completed packages" icon="queue"/>
+  <setting_list id="id_pkg_installer" title="安装包管理" detail="来自 /data/{NAME}/pkgs、/data/pkgs 或驱动器上的 pkgs 目录" icon="package">
+    <setting_list id="id_pkg_queue" title="安装队列" detail="等待中、安装中与已完成的安装包" icon="queue"/>
   </setting_list>
 </toolbox>

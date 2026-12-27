@@ -223,7 +223,7 @@ void start_settings_detour(MonoObject *instance) {
 unsigned ps_plus_text_hook, ps_plus_signup_hook;
 static uint32_t ps_plus_panel, ps_plus_signup;
 static constexpr const char *ps_plus_caption =
-    "Payloads, plugins, cheats, packages and settings";
+    "载荷、插件、金手指、安装包与设置";
 
 static void
 collect_labels(MonoObject *widget,
@@ -772,7 +772,7 @@ static bool route_boot(MonoString *uri, int opt,
                        MonoString *titleIdForBootAction) {
   if (uri && Mono_to_String(uri).find("nexhenClose=1") != std::string::npos) {
     if (!ipc_send(EXIT_APP, {}))
-      notify("There is no running app to close");
+      notify("没有正在运行的应用可关闭");
 
     return true;
   }

@@ -37,12 +37,12 @@ along with this program; see the file COPYING. If not, see
 
 void show_remote_play(MonoObject *scene, MonoObject *) {
   show_message_dialog(
-      scene, "Remote Play",
-      "Remote Play is unlocked each time " NAME " loads.\n\nTo pair a "
-      "device, open Settings > Remote Play Connection Settings > Add Device "
-      "and enter the code shown there in your Remote Play app. The user's "
-      "account has to be activated first.",
-      "OK");
+      scene, "远程游玩",
+      "每次加载 " NAME " 时都会解锁远程游玩。\n\n"
+      "要配对设备，请打开“设置 > 远程游玩连接设置 > 添加设备”，"
+      "并将显示的配对码输入远程游玩应用。"
+      "该用户的账号必须先完成激活。",
+      "确定");
 }
 
 #endif
@@ -214,7 +214,7 @@ void *confirm_thread(void *) {
     }
 
     if (state == kPaired) {
-      notify("Remote Play device paired");
+      notify("远程游玩设备已配对");
       break;
     }
 
@@ -247,8 +247,8 @@ void show_remote_play(MonoObject *, MonoObject *element) {
   const RemotePlayApi *api = remote_play_api();
 
   if (!api) {
-    report(element, "Not available on this firmware",
-           "Remote Play pairing is not available on this firmware");
+    report(element, "当前固件不支持",
+           "当前固件不支持远程游玩配对");
     return;
   }
 
@@ -256,8 +256,8 @@ void show_remote_play(MonoObject *, MonoObject *element) {
 
   if (!account) {
     hen_log(WARN, "[RemotePlay] The foreground user has no activated account");
-    report(element, "This user's account is not activated",
-           "Remote Play needs an activated account for this user");
+    report(element, "该用户的账号尚未激活",
+           "远程游玩需要该用户的账号已激活");
     return;
   }
 
@@ -279,16 +279,16 @@ void show_remote_play(MonoObject *, MonoObject *element) {
   if (result) {
     hen_log(ERROR, "[RemotePlay] The pairing code request returned %s",
             sce_error(result).c_str());
-    report(element, "The console would not give a pairing code",
-           "The console would not give a Remote Play pairing code");
+    report(element, "主机未能提供配对码",
+           "主机未能提供远程游玩配对码");
     return;
   }
 
   char row[160], toast[160];
 
-  snprintf(row, sizeof(row), "Code %04u %04u   Account ID %s", pin / 10000,
+  snprintf(row, sizeof(row), "配对码 %04u %04u   账号 ID %s", pin / 10000,
            pin % 10000, base64(account).c_str());
-  snprintf(toast, sizeof(toast), "Remote Play code %04u %04u", pin / 10000,
+  snprintf(toast, sizeof(toast), "远程游玩配对码 %04u %04u", pin / 10000,
            pin % 10000);
 
   report(element, row, toast);
@@ -303,7 +303,7 @@ void show_remote_play(MonoObject *, MonoObject *element) {
   if (result) {
     hen_log(WARN,
             "[RemotePlay] Could not start the registration watcher (%s), "
-            "pairing will not be announced",
+            "将不显示配对通知",
             sce_error(result).c_str());
     confirming = false;
   } else {

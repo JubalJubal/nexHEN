@@ -138,8 +138,8 @@ void append_cheats(XMLDocument &doc, XMLElement *list) {
 
   if (!count && running)
     add_label(doc, list, "id_cheats_empty",
-              "No cheats cached for this game. Use Download Cheats below to "
-              "fetch them.",
+              "此游戏暂无已缓存的金手指。请使用下方“下载金手指”"
+              "获取。",
               true);
 }
 
@@ -160,8 +160,8 @@ bool step_cheat_tab(int direction) {
 std::string cheat_page_title() {
   std::string tid = patch_target();
 
-  return tid.empty() ? std::string("Cheats & Patches")
-                     : "Plugins, Cheats & Patches - " + tid;
+  return tid.empty() ? std::string("金手指与补丁")
+                     : "插件、金手指与补丁 - " + tid;
 }
 
 #ifdef __ORBIS__

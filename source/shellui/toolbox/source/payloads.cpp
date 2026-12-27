@@ -33,7 +33,7 @@ std::vector<xml_file_ident> xml_files;
 
 namespace {
 std::string payload_title(const std::string &name, bool running, int pid) {
-  return running && pid > 0 ? name + " · PID " + std::to_string(pid) : name;
+  return running && pid > 0 ? name + " · 进程 ID " + std::to_string(pid) : name;
 }
 
 struct PayloadFile {
@@ -92,7 +92,7 @@ std::string storage_folder_title(std::string folder, const std::string &kind,
     const std::string name = folder.substr(
         5, slash == std::string::npos ? std::string::npos : slash - 5);
 
-    drive = (name.starts_with("usb") ? "USB " : "Extended Storage ") +
+    drive = (name.starts_with("usb") ? "USB " : "扩展存储 ") +
             name.substr(std::min<size_t>(3, name.size()));
     folder = slash == std::string::npos ? std::string() : folder.substr(slash);
   } else if (folder.starts_with(data + "/")) {
@@ -106,7 +106,7 @@ std::string storage_folder_title(std::string folder, const std::string &kind,
     folder.erase(0, 1);
 
   if (folder.empty())
-    return drive.empty() ? std::string("Data ") + label : drive;
+    return drive.empty() ? std::string("数据 ") + label : drive;
 
   return drive.empty() ? folder : folder + " · " + drive;
 }
@@ -156,7 +156,7 @@ void append_payload_folders(XMLDocument &doc, XMLElement *list) {
 
   for (const std::string &folder : folders)
     add_storage_folder_row(doc, list, kPayloadFolderKey, folder,
-                           storage_folder_title(folder, "payloads", "Payloads"),
+                           storage_folder_title(folder, "payloads", "载荷"),
                            std::count_if(files.begin(), files.end(),
                                          [&](const PayloadFile &file) {
                                            return payload_folder(file.path) ==
@@ -166,9 +166,9 @@ void append_payload_folders(XMLDocument &doc, XMLElement *list) {
 
   if (folders.empty())
     add_label(doc, list, "id_no_payloads_label",
-              known ? std::string("No payloads found in a payloads folder "
-                                  "under /data or on a drive")
-                    : std::string("Payload list loading; reopen Toolbox"));
+              known ? std::string("在 payloads 文件夹中未找到载荷"
+                                  "（位于 /data 或驱动器上）")
+                    : std::string("载荷列表加载中，请重新打开工具箱"));
 }
 
 void append_payloads(XMLDocument &doc, XMLElement *list, bool automatic,
@@ -190,9 +190,9 @@ void append_payloads(XMLDocument &doc, XMLElement *list, bool automatic,
     const std::string id = row_id(
         automatic ? kAutoPayloadPrefix : kPayloadPrefix, file.name, count);
     std::string second_title =
-        automatic       ? "Load this payload whenever " NAME_SYM " starts"
-        : file.autoload ? "Loads automatically with " NAME_SYM
-                        : "Start or stop this payload";
+        automatic       ? "每当 " NAME_SYM " 启动时加载此载荷"
+        : file.autoload ? "自动加载：" NAME_SYM
+                        : "启动或停止此载荷";
     const std::string where = parent_dir(file.path);
 
     if (folder.empty() && where != display_dir(PAYLOAD_DIR))
@@ -222,11 +222,11 @@ void append_payloads(XMLDocument &doc, XMLElement *list, bool automatic,
   if (!count)
     add_label(doc, list,
               automatic ? "id_no_auto_payloads_label" : "id_no_payloads_label",
-              !known ? std::string("Payload list loading; reopen Toolbox")
+              !known ? std::string("载荷列表加载中，请重新打开工具箱")
               : !folder.empty()
-                  ? "No payloads found in " + folder
-                  : std::string("No payloads found in a payloads "
-                                "folder under /data or on a drive"));
+                  ? "未找到载荷：" + folder
+                  : std::string("在 payloads 文件夹中未找到载荷"
+                                "（位于 /data 或驱动器上）"));
 }
 
 std::string storage_folder_key(const std::string &resource) {
@@ -256,8 +256,8 @@ std::string storage_folder_xml(const std::string &key) {
   XMLDocument doc;
   XMLElement *list = begin_settings_doc(
       doc, (kStorageFolderPage + key).c_str(),
-      plugins ? storage_folder_title(folder, "plugins", "Plugins")
-              : storage_folder_title(folder, "payloads", "Payloads"));
+      plugins ? storage_folder_title(folder, "plugins", "插件")
+              : storage_folder_title(folder, "payloads", "载荷"));
 
   if (plugins)
     append_plugin_folder(doc, list, folder);

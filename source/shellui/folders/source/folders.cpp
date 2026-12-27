@@ -98,7 +98,7 @@ bool valid_title(const std::string &id) {
 }
 
 std::string describe_folders(const std::vector<Folder> &folders) {
-  std::string text = std::to_string(folders.size()) + " folder(s)";
+  std::string text = std::to_string(folders.size()) + " 个文件夹";
 
   for (const Folder &folder : folders)
     text +=
@@ -224,7 +224,7 @@ void remove_title(std::vector<Folder> &folders, const std::string &title) {
 
 std::string next_name(const std::vector<Folder> &folders) {
   for (int n = 1;; n++) {
-    std::string name = "Folder " + std::to_string(n);
+    std::string name = "文件夹 " + std::to_string(n);
     bool used = false;
 
     for (const Folder &folder : folders)
@@ -523,7 +523,7 @@ std::vector<FolderOption> folder_options(const std::string &title) {
     hen_log(DEBUG, "[Folders] Options for %s: it is in %s, offering Remove",
             title.c_str(), folders[current].name.c_str());
     options.push_back({"MENU_ID_FOLDER_REMOVE",
-                       "★ Remove from " + folders[current].name,
+                       "★ 从以下位置移除 " + folders[current].name,
                        prefix + "Remove" + suffix});
     return options;
   }
@@ -531,7 +531,7 @@ std::vector<FolderOption> folder_options(const std::string &title) {
   hen_log(DEBUG, "[Folders] Options for %s: in no folder, offering Add (%s)",
           title.c_str(), describe_folders(folders).c_str());
   options.push_back(
-      {"MENU_ID_FOLDER_PICK", "★ Add to Folder", prefix + "Pick" + suffix});
+      {"MENU_ID_FOLDER_PICK", "★ 添加到文件夹", prefix + "Pick" + suffix});
 
   return options;
 }
@@ -592,7 +592,7 @@ FolderUri handle_folder_uri(const std::string &uri) {
     }
 
     new_folder_title.clear();
-    request_keyboard("Rename Folder", folders[index].name, kMaxNameBytes, 0,
+    request_keyboard("重命名文件夹", folders[index].name, kMaxNameBytes, 0,
                      true, [index](bool accepted, const std::string &text) {
                        if (accepted)
                          rename_folder(index, text);
@@ -605,7 +605,7 @@ FolderUri handle_folder_uri(const std::string &uri) {
     int index = folder_of(folders, title);
 
     if (index >= 0) {
-      result = "is no longer in " + folders[index].name + ", folder deleted";
+      result = "is no longer in " + folders[index].name + "，文件夹已删除";
       folders.erase(folders.begin() + index);
     }
   } else if (action.starts_with("New")) {
@@ -919,14 +919,14 @@ void pick_new_folder() {
     hen_log(WARN, "[Folders] No room for a new folder for %s; %zu is the limit",
             title.c_str(), kMaxFolders);
 
-    const std::string limit = "You already have the most folders " NAME
-                              " supports (" +
+    const std::string limit = "文件夹数量已达上限：" NAME
+                              " 支持（" +
                               std::to_string(kMaxFolders) + ").";
     const std::string notice =
-        limit + " Delete a folder or move games into an existing one.";
+        limit + " 请删除一个文件夹，或将游戏移入现有文件夹。";
 
     if (!show_message_dialog(current_setting_page(), "Folders", notice.c_str(),
-                             "OK"))
+                             "确定"))
       ui_notify(limit.c_str());
     return;
   }
@@ -935,7 +935,7 @@ void pick_new_folder() {
           title.c_str());
 
   new_folder_title = title;
-  request_keyboard("Folder Name", next_name(load_folders()), kMaxNameBytes,
+  request_keyboard("文件夹名称", next_name(load_folders()), kMaxNameBytes,
                    kNewFolderKeyboardFrames, true,
                    [](bool accepted, const std::string &text) {
                      create_new_folder(accepted ? text : "");
